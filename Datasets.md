@@ -103,7 +103,7 @@ The email "email@example.com" should be printed. The first implementation gives 
 
 ### Expected Result
 
-The emails "email@example.com" and "andrew@gmail.com" should be printed. The second implementation handles this situation since it uses a map that stores combinations as the keys. However, this is a bug in the first implementation. This happens because the first implementation sorts the topping combinations and then compares each item in the sorted list with its previous one. This means that if the current topping combination is unique it will be detected in the next iteration. So, if the last topping combination in the sorted list, it will be detected in the next iteration which does not happen because the loop exits.
+The emails "email@example.com" and "andrew@gmail.com" should be printed. The second implementation handles this situation since it uses a map that stores combinations as the keys. However, this is a bug in the first implementation where the email "andrew@gmail.com" is not printed. This happens because the first implementation sorts the topping combinations and then compares each item in the sorted list with its previous one. This means that if the current topping combination is unique it will be detected in the next iteration. So, if the last topping combination in the sorted list, it will be detected in the next iteration which does not happen because the loop exits.
 ***
 
 ### Scenario 5: No unique topping combinations.
