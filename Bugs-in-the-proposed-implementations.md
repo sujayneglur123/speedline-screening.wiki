@@ -26,7 +26,7 @@ Two bugs were identified - one in each of the proposed implementations. The foll
 
 The emails "email@example.com" and "andrew@gmail.com" should be printed. This is a bug in the first implementation where the email "andrew@gmail.com" is not printed. It happens because the first implementation sorts the topping combinations and then compares each item in the sorted list with its previous one. This means that if the current topping combination is unique it will be detected in the next iteration. So, if the last topping combination in the sorted list, it will be detected in the next iteration which does not happen because the loop exits. Since the second implementation uses a map with topping combinations as keys, this situation does not arise.
 ***
-Scenario: The topping combination has appeared before but without an email address - ("Chilly", "Oregano", "Tomatoes"). Bug in the second implementation.
+### Scenario: The topping combination has appeared before but without an email address - ("Chilly", "Oregano", "Tomatoes"). Bug in the second implementation.
 
 `{ email: "email@example.com", toppings: ["Beef", "Chicken", "Tomatoes"] },`
 
