@@ -78,7 +78,7 @@ The emails "email1@example.com" and "john@gmail.com" is printed. Both the algori
 
 ### Expected Result
 
-The email "email@example.com" should be printed. The first implementation gives the correct result. However, this is a bug in the second implementation. This happens because the second implementation simultaneously checks for a particular combination and the email. If an email is not present for a particular combination it is never recorded by the second implementation. Since the first implementation sorts the combinations first and then compares, this situation does not arise.
+The email "email@example.com" should be printed. The first implementation gives the correct result. However, this is a bug in the second implementation which also prints "andrew@gmail.com". It happens because the second implementation simultaneously checks for a particular combination and the email. If an email is not present for a particular combination it is never recorded by the second implementation. Since the first implementation sorts the combinations first and then compares, this situation does not arise.
 ***
 
 ### Scenario 4: The last topping combination in the sorted order is unique - ("Chilly", "Oregano", "Tomatoes"). Bug in the first implementation.
