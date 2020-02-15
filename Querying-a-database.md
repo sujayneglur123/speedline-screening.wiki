@@ -30,49 +30,55 @@ This is the mapping table for orders and toppings. Since there is a many-to-many
 
 We need a view/temporary table to hold the transformed data on which further operations can be performed. Note that this is better than running the subquery multiple times which might hamper performance.
 
+### Transformations Required To Generate the View
+
+1. Find the number of orders of the previous month which have exactly 3 toppings. This can be obtained by joining the **_order_toppings_** and **_orders_** table, grouping by _order_id_ and filtering the _order_id_ with a _count=3_
+1. Join the result of the previous step with the **_order_toppings_** table to get the topping ids of the orders which appear exactly 3 times in the **_order_toppings_** table.
+1. Join the result of the previous step with the **_toppings_** table to get the topping names.
+1. Group the result of the previous step on _order_id_ and for each _order_id_ sort the _topping names_ and concatenate them as a string. At the end of this step, we have _order_id_ and the _topping names_ which are concatenated into a string.
+1. Join the result of the previous step to the **_orders_** table to get the email associated with the order. So the final columns of the view are _order_id_, _email_, and _topping_.
+
+
 **View**
 
 ```
-create view intermediate as
-SELECT *
-FROM
-    (SELECT 
-        o.order_id, o.email, data.topping_list
-    FROM
-        orders o
-    JOIN (SELECT 
-        ot_final.order_id,
-            GROUP_CONCAT(ot_final.name
-                ORDER BY ot_final.name ASC
-                SEPARATOR ',') AS topping_list
-    FROM
-        (SELECT 
-        ot_ready.order_id, t.name
-    FROM
-        toppings t
-    JOIN (SELECT 
-        ot.order_id, ot.topping_id
-    FROM
-        order_toppings ot, (SELECT 
-        order_toppings.order_id,
-            COUNT(order_toppings.order_topping_id) AS order_count
-    FROM
-        order_toppings
-    GROUP BY order_toppings.order_id
-    HAVING order_count = 3) AS ot_filtered
-    WHERE
-        ot.order_id = ot_filtered.order_id) AS ot_ready ON (ot_ready.topping_id = t.topping_id)
-    ORDER BY ot_ready.order_id , t.name) AS ot_final
-    GROUP BY ot_final.order_id) AS data ON (data.order_id = o.order_id)) AS final
+create or replace view intermediate as
+select o.order_id, o.email, orders_toppings_data.topping_names
+from orders o
+         join (
+    select orders_with_topping_names.order_id, group_concat(t.name order by t.name separator ',') as topping_names
+    from toppings t
+             join (select ot.order_id, ot.topping_id
+                   from order_toppings ot
+                            join (
+                       select ot.order_id, count(ot.order_id) as order_count
+                       from orders o
+                                join order_toppings ot on o.order_id = ot.order_id
+                       where o.date >= DATE(now()) - interval 1 month
+                       group by ot.order_id
+                       having order_count = 3
+                   ) last_month_three_topping_orders
+                    on ot.order_id = last_month_three_topping_orders.order_id
+    ) as orders_with_topping_names
+    on t.topping_id = orders_with_topping_names.topping_id
+    group by orders_with_topping_names.order_id
+) as orders_toppings_data on o.order_id = orders_toppings_data.order_id;
+
 ```
+### Steps to generate the result from the view
+
+1. Get a list of distinct toppings from the view.
+1. Group the distinct list and filter the toppings which have appeared exactly once.
+1. Join this list with the view itself on the toppings column.
+1. Filter the orders which have an email
 
 **Query**
 ```
-select * from intermediate join (
-select distinct topping_list, count(topping_list) as count from intermediate
-group by topping_list
+select intermediate.email, intermediate.toppings from intermediate join (
+    select distinct toppings, count(toppings) as count from intermediate
+group by toppings
 having count = 1
-) as distinct_list
-on intermediate.topping_list = distinct_list.topping_list
+    ) as distinct_toppings
+on intermediate.toppings = distinct_toppings.toppings
 where intermediate.email is not null
 ```
