@@ -5,3 +5,5 @@
 3. [Bug Fixes](https://github.com/sujayneglur123/speedline-screening/wiki/Bug-Fixes)
 
 4. [Advantages and Disadvantages](https://github.com/sujayneglur123/speedline-screening/wiki/Advantages-and-Disadvantages)
+
+1. [Querying Database](https://github.com/sujayneglur123/speedline-screening/wiki/Querying-a-database) 
