@@ -28,7 +28,7 @@ To test the accuracy of the proposed implementation I have performed some automa
 
 ### Expected Result
 
-The email "email1@example.com" is printed. Both the algorithms print the correct results for this test case.
+The email "email@example.com" is printed. Both the algorithms print the correct results for this test case.
 ***
 ### Scenario 2: Multiple Winners because of multiple unique topping combinations.
 
@@ -51,7 +51,7 @@ The email "email1@example.com" is printed. Both the algorithms print the correct
 `{ email: "john@gmail.com", toppings: ["Beef", "Oregano", "Tomatoes"] }`
 
 ### Expected Result
-The emails "email1@example.com" and "john@gmail.com" is printed. Both the algorithms print the correct results for this test case.
+The emails "email@example.com" and "john@gmail.com" is printed. Both the algorithms print the correct results for this test case.
 ***
 
 ### Scenario 3: The topping combination has appeared before but without an email address - ("Chilly", "Oregano", "Tomatoes"). Bug in the second implementation.
